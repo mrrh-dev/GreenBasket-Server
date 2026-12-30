@@ -1,7 +1,6 @@
 import type { Request, RequestHandler } from 'express';
 import { createRemoteJWKSet, jwtVerify } from 'jose';
-import { env } from '../config/env.js';
-import { User, type Role } from '../models/User.js';
+import { User, type Role } from '../models/Users.js';
 import { HttpError } from '../utils/http.js';
 
 export interface AuthUser {
@@ -19,7 +18,7 @@ declare global {
   }
 }
 
-const authUrl = env.BETTER_AUTH_URL.replace(/\/+$/, '');
+const authUrl = (process.env.BETTER_AUTH_URL ?? 'http://localhost:3000').replace(/\/+$/, '');
 const jwks = createRemoteJWKSet(new URL(`${authUrl}/api/auth/jwks`));
 
 /** Requires a signed-in, active user and, if roles are given, one of those roles. */

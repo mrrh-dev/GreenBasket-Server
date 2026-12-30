@@ -1,5 +1,4 @@
 import { z } from 'zod';
-import { env } from '../config/env.js';
 import { Product } from '../models/Product.js';
 import { HttpError } from '../utils/http.js';
 import { visibleStoreIds } from './catalog.js';
@@ -43,12 +42,12 @@ export async function askAssistant(messages: ChatMessage[]) {
   const catalogue = await loadCatalogue();
 
   const response = await fetch(
-    `https://generativelanguage.googleapis.com/v1beta/models/${env.GEMINI_MODEL}:generateContent`,
+    `https://generativelanguage.googleapis.com/v1beta/models/${process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite'}:generateContent`,
     {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        'x-goog-api-key': env.GEMINI_API_KEY,
+        'x-goog-api-key': process.env.GEMINI_API_KEY!,
       },
       signal: AbortSignal.timeout(30_000),
       body: JSON.stringify({

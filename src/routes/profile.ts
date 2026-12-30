@@ -1,7 +1,7 @@
 import { Router } from 'express';
 import { z } from 'zod';
 import { currentUser, requireAuth } from '../middleware/auth.js';
-import { User } from '../models/User.js';
+import { User } from '../models/Users.js';
 
 const router = Router();
 router.use(requireAuth());

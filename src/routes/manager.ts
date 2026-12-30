@@ -2,7 +2,7 @@ import { Router, type Request } from 'express';
 import { z } from 'zod';
 import { currentUser, requireAuth } from '../middleware/auth.js';
 import { Category } from '../models/Category.js';
-import { ORDER_STATUSES, Order } from '../models/Order.js';
+import { ORDER_STATUSES, Order } from '../models/Orders.js';
 import { Product } from '../models/Product.js';
 import { Store } from '../models/Store.js';
 import { changeOrderStatus } from '../services/orders.js';

@@ -3,10 +3,11 @@ import { Types } from 'mongoose';
 import { z } from 'zod';
 import { currentUser, requireAuth } from '../middleware/auth.js';
 import { Cart } from '../models/Cart.js';
-import { Order, PAYMENT_METHODS } from '../models/Order.js';
+import { Order, PAYMENT_METHODS } from '../models/Orders.js';
 import { Product } from '../models/Product.js';
 import { loadCart } from '../services/cart.js';
 import { visibleStoreIds } from '../services/catalog.js';
+import { syncPendingPayments } from '../services/payments.js';
 import {
   CUSTOMER_CANCELLABLE,
   cancelOrder,
@@ -111,6 +112,7 @@ router.post('/orders', customerOnly, async (req, res) => {
 
 router.get('/orders', customerOnly, async (req, res) => {
   const { page, limit } = pageQuery.parse(req.query);
+  await syncPendingPayments(currentUser(req).id);
   const filter = { customer: currentUser(req).id };
   const [items, total] = await Promise.all([
     Order.find(filter)
@@ -132,6 +134,7 @@ router.patch('/orders/:id/cancel', customerOnly, async (req, res) => {
 });
 
 router.get('/customer/stats', customerOnly, async (req, res) => {
+  await syncPendingPayments(currentUser(req).id);
   const customer = new Types.ObjectId(currentUser(req).id);
   const [result] = await Order.aggregate<{
     byStatus: { _id: string; count: number }[];

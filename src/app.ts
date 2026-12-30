@@ -14,6 +14,9 @@ import profile from './routes/profile.js';
 export const app = express();
 
 app.set('trust proxy', 1);
+app.get('/', (_req, res) => {
+  res.json({ name: 'GreenBasket API', health: '/api/health' });
+});
 app.get('/api/health', (_req, res) => {
   res.json({ ok: true });
 });
@@ -37,3 +40,5 @@ app.use('/api', (_req, res) => {
   res.status(404).json({ message: 'Endpoint not found' });
 });
 app.use(errorHandler);
+
+export default app;

@@ -1,11 +1,12 @@
 import mongoose from 'mongoose';
-import { env } from './env.js';
 
 let connection: Promise<typeof mongoose> | null = null;
 
 export function connectDB() {
   connection ??= mongoose
-    .connect(env.MONGODB_URI, { dbName: env.MONGODB_DB })
+    .connect(process.env.MONGODB_URI!, {
+      dbName: process.env.MONGODB_DB ?? 'grocerybasket',
+    })
     .catch((error) => {
       connection = null;
       throw error;

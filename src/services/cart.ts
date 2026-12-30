@@ -1,13 +1,12 @@
 import type { ClientSession } from 'mongoose';
-import { env } from '../config/env.js';
 import { Cart } from '../models/Cart.js';
 import { Product } from '../models/Product.js';
 import { priceOrder } from '../utils/pricing.js';
 import { visibleStoreIds } from './catalog.js';
 
 const deliveryRule = {
-  charge: env.DELIVERY_CHARGE,
-  freeFrom: env.FREE_DELIVERY_MIN,
+  charge: Number(process.env.DELIVERY_CHARGE ?? 60),
+  freeFrom: Number(process.env.FREE_DELIVERY_MIN ?? 1000),
 };
 
 /** The user's cart with current prices, grouped into one future order per store. */

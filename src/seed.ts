@@ -1,18 +1,19 @@
+import 'dotenv/config';
 import { randomBytes, scrypt as scryptCallback } from 'node:crypto';
 import mongoose from 'mongoose';
 import { connectDB } from './config/db.js';
 import { Category } from './models/Category.js';
-import { ROLES, type Role } from './models/User.js';
+import { ROLES, type Role } from './models/Users.js';
 
 const CATEGORIES = [
-  'Vegetables',
-  'Fruits',
-  'Dairy & Eggs',
-  'Meat & Fish',
-  'Rice & Grains',
-  'Spices',
-  'Beverages',
-  'Snacks',
+  { name: 'Vegetables', image: '/categories/vegetables.webp' },
+  { name: 'Fruits', image: '/categories/fruits.webp' },
+  { name: 'Dairy & Eggs', image: '/categories/dairy-eggs.webp' },
+  { name: 'Meat & Fish', image: '/categories/meat-fish.webp' },
+  { name: 'Rice & Grains', image: '/categories/rice-grains.webp' },
+  { name: 'Spices', image: '/categories/spices.webp' },
+  { name: 'Beverages', image: '/categories/beverages.webp' },
+  { name: 'Snacks', image: '/categories/snacks.webp' },
 ];
 
 const { ADMIN_EMAIL, ADMIN_PASSWORD } = process.env;
@@ -147,8 +148,13 @@ await accounts.updateOne(
   { upsert: true },
 );
 
-for (const name of CATEGORIES) {
-  await Category.updateOne({ name }, { name }, { upsert: true });
+for (const { name, image } of CATEGORIES) {
+  const category = await Category.findOne({ name });
+  if (!category) {
+    await Category.create({ name, image });
+  } else if (!category.image) {
+    await Category.updateOne({ _id: category._id }, { image });
+  }
 }
 
 console.log('Admin account and categories are ready');

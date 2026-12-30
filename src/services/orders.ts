@@ -5,9 +5,9 @@ import {
   Order,
   type OrderStatus,
   type PaymentMethod,
-} from '../models/Order.js';
+} from '../models/Orders.js';
 import { Product } from '../models/Product.js';
-import { Transaction } from '../models/Transaction.js';
+import { Transaction } from '../models/Transactions.js';
 import { HttpError } from '../utils/http.js';
 import { loadCart } from './cart.js';
 import {

@@ -3,11 +3,11 @@ import mongoose from 'mongoose';
 import { z } from 'zod';
 import { requireAuth } from '../middleware/auth.js';
 import { Category } from '../models/Category.js';
-import { Order } from '../models/Order.js';
+import { Order } from '../models/Orders.js';
 import { Product } from '../models/Product.js';
 import { Store } from '../models/Store.js';
-import { Transaction } from '../models/Transaction.js';
-import { User } from '../models/User.js';
+import { Transaction } from '../models/Transactions.js';
+import { User } from '../models/Users.js';
 import { orderStats } from '../services/stats.js';
 import {
   HttpError,
@@ -147,7 +147,10 @@ router.delete('/stores/:id', async (req, res) => {
 
 const categoryBody = z.object({
   name: z.string().trim().min(2).max(40),
-  image: z.union([z.url({ protocol: /^https?$/ }), z.literal('')]),
+  image: z.union([
+    z.url({ protocol: /^https?$/ }),
+    z.string().regex(/^\/\S+$/, 'Upload a category image'),
+  ]),
 });
 
 router.post('/categories', async (req, res) => {

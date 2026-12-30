@@ -1,7 +1,6 @@
 import { Router, json } from 'express';
 import { ipKeyGenerator, rateLimit } from 'express-rate-limit';
 import { z } from 'zod';
-import { env } from '../config/env.js';
 import { requireAuth } from '../middleware/auth.js';
 import { askAssistant } from '../services/assistant.js';
 import { HttpError } from '../utils/http.js';
@@ -29,7 +28,7 @@ router.post(
       image: image.slice(image.indexOf(',') + 1),
     });
     const response = await fetch(
-      `https://api.imgbb.com/1/upload?key=${env.IMGBB_API_KEY}`,
+      `https://api.imgbb.com/1/upload?key=${process.env.IMGBB_API_KEY!}`,
       {
         method: 'POST',
         body: form,

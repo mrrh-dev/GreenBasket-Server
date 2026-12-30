@@ -1,6 +1,7 @@
+import 'dotenv/config';
 import { app } from './app.js';
 import { connectDB } from './config/db.js';
-import { env } from './config/env.js';
 
 await connectDB();
-app.listen(env.PORT, () => console.log(`GreenBasket API on port ${env.PORT}`));
+const port = Number(process.env.PORT) || 5000;
+app.listen(port, () => console.log(`GreenBasket API on port ${port}`));
